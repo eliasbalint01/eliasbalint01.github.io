@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elias Balint – Embedded Systems Entwickler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+:root{--bg:#e8edf1;--panel:#f4f7f9;--ink:#0f2230;--muted:#4d606d;--line:#c2cdd5;--trace:#9a6a12;--signal:#0a7a94;--pl:60px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a29;--panel:#112437;--ink:#e6eef4;--muted:#8fa3b3;--line:#223a50;--trace:#e0ad3f;--signal:#52cde6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a29;--panel:#112437;--ink:#e6eef4;--muted:#8fa3b3;--line:#223a50;--trace:#e0ad3f;--signal:#52cde6;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.brand{font:800 1.05rem "Archivo",sans-serif;font-stretch:75%;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:18px;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--trace);text-underline-offset:5px}
+#tg{font:inherit;font-size:.85rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;cursor:pointer}
+#tg:hover{border-color:var(--signal)}
+.hero{max-width:960px;margin:0 auto;padding:64px 20px 8px}
+h1{font:900 clamp(3.3rem,13vw,8.5rem)/.9 "Archivo",sans-serif;font-stretch:75%;letter-spacing:-.02em;margin:0 0 20px}
+.role{font-size:1.25rem;font-weight:500;margin:0}
+.scope{margin:26px 0 22px;border:1px solid var(--line);background-color:var(--panel);background-image:linear-gradient(color-mix(in srgb,var(--line) 60%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 60%,transparent) 1px,transparent 1px);background-size:40px 40px}
+.scope svg{display:block;width:100%;height:auto}
+.scope path{fill:none;stroke:var(--signal);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.intro{max-width:60ch;font-size:1.12rem;margin:0 0 18px}
+.cta{display:flex;gap:26px;flex-wrap:wrap;margin:0;font-weight:500}
+.cta a{text-decoration-color:var(--trace);text-decoration-thickness:2px;text-underline-offset:6px}
+.spine{position:relative;max-width:960px;margin:0 auto;padding:0 20px 56px var(--pl)}
+.spine::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--trace)}
+section{padding-top:56px}
+h2{position:relative;font:800 clamp(1.8rem,5vw,2.6rem)/1 "Archivo",sans-serif;font-stretch:75%;margin:0 0 26px}
+h2::before{content:"";position:absolute;left:calc(21px - 9px - var(--pl));top:.12em;width:18px;height:18px;border:3px solid var(--trace);border-radius:50%;background:var(--bg)}
+.job{display:grid;grid-template-columns:160px 1fr;gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.when{margin:.2rem 0 0;color:var(--muted);font-size:.92rem}
+h3{font:600 1.15rem/1.35 "IBM Plex Sans",sans-serif;margin:0}
+.org{margin:2px 0 10px;color:var(--muted)}
+.job p{margin:0}
+ul{margin:0;padding-left:1.1em}
+li{margin:3px 0;max-width:68ch}
+.proj{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--trace);padding:22px 22px 18px;margin-bottom:20px}
+.proj header{position:static;border:0;background:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.proj h3{font:800 1.35rem/1.2 "Archivo",sans-serif;font-stretch:80%}
+.proj.feat h3{font-size:clamp(1.7rem,4.5vw,2.3rem)}
+.yr{color:var(--muted);font-size:.92rem}
+.proj>p{max-width:62ch;margin:10px 0 14px}
+dl{margin:0}
+.fact{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 18px;padding:7px 0;border-top:1px dotted var(--line)}
+dt{color:var(--muted);font-size:.92rem}
+dd{margin:0}
+dd.num{font:500 1rem "IBM Plex Mono",ui-monospace,monospace;color:var(--signal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{margin:0;border:1px solid var(--line);border-radius:3px;padding:1px 9px;font-size:.84rem;color:var(--muted)}
+.lbl{font-weight:600}
+.doc{margin:14px 0 0;font-weight:500}
+.doc a{text-decoration-color:var(--trace);text-decoration-thickness:2px;text-underline-offset:5px}
+.ph{border-bottom:1px dashed var(--trace);color:var(--muted)}
+@media (max-width:640px){:root{--pl:46px}nav{display:none}.job{grid-template-columns:1fr}.fact{grid-template-columns:1fr;gap:0}.hero{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scope path{animation:none;stroke-dashoffset:0}}
+@media print{header,#tg,.scope,.cta,#ed,#pn{display:none}body{background:#fff;color:#000}}
+
+#ed{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;display:flex;gap:8px}
+.x,.add{font:inherit;font-size:.85rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 12px;cursor:pointer}
+.x:hover,.add:hover{border-color:var(--signal)}
+#pn{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:12px}
+#pn[hidden]{display:none}
+.box{background:var(--bg);border:1px solid var(--line);width:min(760px,100%);max-height:100%;display:flex;flex-direction:column}
+.bd{overflow:auto;padding:16px 18px;flex:1}
+.ft{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
+.ttl{font:800 1.4rem "Archivo",sans-serif;margin-bottom:12px}
+.bd label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 3px}
+.bd input:not([type=checkbox]),.bd textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.bd summary{cursor:pointer;font-weight:600;margin:14px 0 6px}
+.grp{margin-left:10px;padding-left:12px;border-left:2px solid var(--line)}
+.row{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.row>:first-child{flex:1;min-width:0}
+
+.hero,section,.proj{display:flow-root}
+.img{margin:0 0 20px}
+.img img{display:block;width:100%;height:auto}
+.img img.rd{aspect-ratio:1;object-fit:cover;border-radius:50%}
+.img.center{margin-inline:auto}
+.img.right{margin-left:auto}
+.img.fl{float:left;margin:0 22px 14px 0}
+.img.fr{float:right;margin:0 0 14px 22px}
+.bd select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 8px;max-width:100%}
+.bd .pv{max-width:140px;max-height:100px;display:block;margin:6px 0}
+@media (max-width:640px){.img.fl,.img.fr{float:none;margin:0 0 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">Elias Balint</a>
+    <nav aria-label="Abschnitte"><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#ausbildung">Ausbildung</a><a href="#kenntnisse">Kenntnisse</a><a href="#kontakt">Kontakt</a></nav>
+    <button id="tg" type="button" aria-label="Zwischen hellem und dunklem Design wechseln">Hell/Dunkel</button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding-top:64px">
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <div class="scope" aria-hidden="true">
+      <svg viewBox="0 0 900 110" role="presentation"><path pathLength="1000" d="M0 88H70V24H150V88H230V24H310V88H390C425 88 435 24 475 24S525 88 565 88S615 24 655 24S705 88 745 88S795 24 835 24S880 56 900 56"></path></svg>
+    </div>
+    <p class="intro" id="intro"></p>
+    <p class="cta"><a href="#projekte">Projekte ansehen</a><a href="#kontakt">Kontakt aufnehmen</a></p>
+  </section>
+  <div class="spine" id="app"></div>
+</main>
+<div id="ed"></div>
+
+<script>
+/* ===== Daten: im Browser über „Bearbeiten“ ändern (wird beim Speichern automatisch überschrieben). ===== */
+/*DATA*/const CV = {"name":"Elias Balint","role":"Embedded Systems Entwickler","intro":"Ich entwickle eingebettete Systeme, von der eigenen Platine bis zur Off-Grid-Solaranlage, und möchte meine Programmier- und Hardwarekenntnisse an anspruchsvollen technischen Projekten vertiefen. HTL-Absolvent mit Matura in Elektronik und Technischer Informatik, Bachelorstudium Embedded Systems an der FH Technikum.","jobs":[{"k":3,"when":"Juli 2024 bis September 2026","title":"Pooltechniker (Saisonarbeit, Juli bis September)","org":"Pool Oase","pts":["Service und Wartung von Schwimmbecken und Pooltechnik","Montage und Programmierung von ProMinent-Automatikanlagen zur Wasseraufbereitung und Dosierung","Montage und Programmierung von automatischen Pool-Überdachungen","Installation von Filtersystemen inklusive Verrohrung und elektrischem Anschluss","Fehlersuche und Inbetriebnahme bei Kunden vor Ort"]},{"k":2,"when":"Januar 2025 bis März 2026","title":"Ferialpraktikant Automatisierungs- und Elektrotechnik","org":"ATS Groep, Belgien","pts":["Einsatz und Programmierung von Cobots, Arbeit mit Robotize-GoPal-Robotern","Prüfung und Funktionstest von Schalttafeln und elektrischen Steuerungen","Bedienung großer Laser-Cutter-Maschinen und automatischer Fräsmaschinen","Installation und Inbetriebnahme von Photovoltaikanlagen mit Deye- und Growatt-Wechselrichtern"]},{"k":1,"when":"September 2025 bis Juni 2026","title":"Lieferant (Geringfügig)","org":"Alfies, Wien","pts":["Auslieferung von Lebensmitteln an Privatkunden innerhalb fester Zeitfenster","Kundenkontakt bei der Übergabe und freundliche Klärung von Rückfragen","Eigenständige Routenplanung, pünktliche Zustellung und sorgfältiger Umgang mit Kühlware"]}],"projects":[{"feat":true,"title":"Diplomarbeit: Smart Factory, automatisches Hochregallager","yr":"Schuljahr 2025/26, Zweierteam","text":"Ziel der Arbeit war der kostengünstige, nachbaubare Aufbau eines Miniaturmodells eines automatisierten Smart-Factory-Hochregallagers für den schulischen Laboreinsatz. Das System soll Objekte selbstständig aufnehmen, in drei Achsen bewegen, einlagern und ausgeben können. Bewusst nicht Teil der Arbeit waren eine komplexe Lagerverwaltungssoftware (z. B. Bestandsführung, GUI) oder Fernzugriffe außerhalb des lokalen Netzwerks – die Logik soll extern bleiben.","facts":[],"tags":["Fusion 360","EasyEDA","KiCad","3D-Druck","ESP32","Modbus TCP"],"link":"https://drive.google.com/file/d/1PPMl6to3Dr4_vnUyUnIZV_6vHc0ZeYpq/view?usp=sharing"},{"title":"Off-Grid-Solaranlage mit Deye-Hybrid-Wechselrichter","yr":"Eigenprojekt","text":"Netzunabhängige PV-Anlage zur Eigenversorgung eines Haushalts: Stringauslegung, Parametrierung des Wechselrichters, DC-Schutz und Optimierung des Ladeverhaltens.","facts":[["Modulleistung","über 14 kWp",1],["Wechselrichter","Deye SUN-LP3-SG05-15kW im Inselbetrieb, gewählt nach Vergleich mit Growatt, Huawei, Victron, Solis und Fronius"],["Speicher","48 V Blei-Gel, 24 Zellen mit je 2 V und 400 Ah"],["Module","DAH Solar 460 W und Kioto 320 W auf zwei MPPT-Eingängen"]],"tags":["Photovoltaik","Deye","MPPT","Batteriespeicher"]},{"title":"Ferngesteuerter Tesla Cybertruck","yr":"2023, Zweierteam","text":"Modellfahrzeug, das per PS4-Controller über Bluetooth gesteuert wird. Die Karosserie wurde im Team modelliert und gedruckt.","facts":[["Steuerung","ESP32 mit PS4Controller-Bibliothek"],["Antrieb","DC-Motoren über L298N, Servolenkung"],["Sicherheit","Motor stoppt bei Verbindungsabbruch"]],"tags":["ESP32","C++","Fusion 360","Ultimaker Cura"],"link":"https://drive.google.com/file/d/1NA7jVm0SZ6UJiPrE95GIpZsqgnzRQDZK/view?usp=sharing"},{"title":"Echtzeit-Ballverfolgung mit Raspberry Pi","yr":"Schulprojekt, Zweierteam","text":"Ein Raspberry Pi erkennt einen grünen Ball im Webcam-Bild und richtet einen Servo automatisch darauf aus.","facts":[["Bildverarbeitung","OpenCV mit HSV-Filter und Hough-Kreiserkennung"],["Hardware","Raspberry Pi 400, Logitech C922, Servo per PWM"]],"tags":["Python","OpenCV","Raspberry Pi"],"link":"https://drive.google.com/file/d/1sKMNmQYV8mYx7fYfc6E61WcpxlD3ETCU/view?usp=sharing"},{"title":"Parkassistent mit Abstandssensoren, Teilprojekt zum Cybertruck-Modell","yr":"Schulprojekt, Zweierteam","text":"Prototyp eines Parkassistenten, der in das ferngesteuerte Cybertruck-Modell integriert werden sollte. Die Integration wurde aus Zeitgründen nicht mehr umgesetzt.","facts":[["Hardware","ESP32, zwei Ultraschallsensoren HC-SR04, Warn-LED, L298N"],["Umgesetzt","Kommunikation mit dem ESP32, Distanzmessung, Funktionstests"],["Nicht umgesetzt","Steuerung per App oder PS4-Controller, Motortest, Einbau ins Fahrzeug"]],"tags":["ESP32","HC-SR04"]}],"edu":[{"when":"September 2026 bis heute","title":"Bachelor Embedded Systems","org":"FH Technikum"},{"when":"September 2021 bis April 2026","title":"HTL Wien West, Elektronik und Technische Informatik","org":"Abschluss mit Matura"}],"skills":[["Elektronik und Automatisierung","Schaltplan und Platinenentwurf (EasyEDA, KiCad), ESP32, Raspberry Pi, Schritt-, DC- und Servomotoren, Cobots, Schalttafelprüfung, ProMinent-Pooltechnik"],["Programmierung","Python, MicroPython, C++ (Arduino-Framework), OpenCV, Modbus TCP, MQTT, Docker, MariaDB, Grafana"],["Energietechnik","Photovoltaik, Hybrid- und Off-Grid-Wechselrichter (Deye, Growatt), Blei-Gel-Batteriesysteme"],["CAD und Fertigung","Fusion 360, 3D-Druck (Creality K2 Plus, Ultimaker Cura), Platinenfertigung"],["KFZ-Diagnose","Launch X431, VCDS, Delphi und Autocom"]],"contact":[["Wohnort","Wien, Österreich"],["E-Mail","balintelias2@gmail.com","mailto:"],["Telefon","0660 7977835","tel:"]],"images":[]};/*END*/
+/* ===== Ab hier wird die Seite aus den Daten oben gebaut. ===== */
+const E = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = v => /\[/.test(v) ? `<span class="ph">${E(v)}</span>` : E(v);
+const link = (v, pre) => /\[/.test(v) || !pre ? P(v) : `<a href="${pre}${E(v.replace(/^https?:\/\//,""))}">${E(v)}</a>`;
+document.getElementById("name").textContent = CV.name;
+document.getElementById("role").textContent = CV.role;
+document.getElementById("intro").textContent = CV.intro;
+const rows = (arr, f) => arr.map(f).join("");
+const jobHtml = j => `<article class="job"><p class="when">${P(j.when)}</p><div><h3>${P(j.title)}</h3><p class="org">${P(j.org)}</p>${j.pts ? `<ul>${rows(j.pts, t => `<li>${E(t)}</li>`)}</ul>` : ""}</div></article>`;
+const projHtml = p => `<article class="proj${p.feat ? " feat" : ""}"><header><h3>${E(p.title)}</h3><span class="yr">${E(p.yr)}</span></header><p>${E(p.text)}</p><dl>${rows(p.facts, f => `<div class="fact"><dt>${E(f[0])}</dt><dd${f[2] ? ' class="num"' : ""}>${E(f[1])}</dd></div>`)}</dl><ul class="tags">${rows(p.tags, t => `<li>${E(t)}</li>`)}</ul>${p.link ? `<p class="doc"><a href="${E(p.link)}" target="_blank" rel="noopener">Dokumentation als PDF öffnen</a></p>` : ""}</article>`;
+document.getElementById("app").innerHTML =
+  `<section id="erfahrung"><h2>Berufserfahrung</h2>${rows(CV.jobs.slice().sort((a, b) => b.k - a.k), jobHtml)}</section>` +
+  `<section id="projekte"><h2>Projekte</h2>${rows(CV.projects, projHtml)}</section>` +
+  `<section id="ausbildung"><h2>Ausbildung</h2>${rows(CV.edu, jobHtml)}</section>` +
+  `<section id="kenntnisse"><h2>Kenntnisse</h2>${rows(CV.skills, s => `<article class="job"><h3 class="lbl">${E(s[0])}</h3><p>${E(s[1])}</p></article>`)}</section>` +
+  `<section id="kontakt"><h2>Kontakt</h2><dl>${rows(CV.contact, c => `<div class="fact"><dt>${E(c[0])}</dt><dd>${link(c[1], c[2])}</dd></div>`)}</dl></section>`;
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById("tg").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  const next = (root.dataset.theme || (dark ? "dark" : "light")) === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+
+const SEC={hero:".hero",erfahrung:"#erfahrung",projekte:"#projekte",ausbildung:"#ausbildung",kenntnisse:"#kenntnisse",kontakt:"#kontakt"};
+(CV.images||[]).forEach(m=>{const pm=/^p(\d+)$/.exec(m.where),c=pm?document.querySelectorAll("#projekte .proj")[+pm[1]]:document.querySelector(SEC[m.where]);if(!c||!/^\/_blob\/[0-9a-f]{32}$/.test(m.url))return;
+  const f=document.createElement("figure"),i=document.createElement("img");f.className="img "+(m.align||"left");f.style.width=(+m.w||40)+"%";
+  i.src=m.url;i.alt=m.alt||"";if(m.round)i.className="rd";f.append(i);
+  if(m.pos==="top"){const h=c.querySelector(pm?"header":"h2");h?h.after(f):c.prepend(f)}else c.append(f)});
+(async()=>{
+const L={name:"Name",role:"Rolle / Titel",intro:"Kurzprofil",jobs:"Berufserfahrung",projects:"Projekte",edu:"Ausbildung",skills:"Kenntnisse",contact:"Kontakt",when:"Zeitraum",title:"Titel",org:"Firma / Details",pts:"Stichpunkte",k:"Sortierung (höher = weiter oben)",feat:"Hervorgehoben",yr:"Jahr / Rahmen",text:"Beschreibung",facts:"Fakten (Name, Wert, 1 = Zahlenstil)",tags:"Tags",link:"Link"};
+const ed=document.getElementById("ed");
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(t,f,c)=>{const b=mk("button",c||"x",t);b.type="button";b.onclick=f;return b};
+ed.append(btn("Als PDF speichern",()=>{try{window.print()}catch(e){}}));
+let u=null;
+try{u=await claude.use("user");if(!u||!(await u.canEdit()))return}catch(e){return}
+const pn=mk("div");pn.id="pn";pn.hidden=true;document.body.append(pn);
+const msg=mk("span");let D;
+const get=p=>p.reduce((o,k)=>o[k],D);
+const blank=x=>Array.isArray(x)?x.map(blank):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,blank(v)])):typeof x==="string"?"[neu]":x;
+function fld(v,p){
+  if(Array.isArray(v)){const d=mk("div","grp");v.forEach((x,i)=>{const r=mk("div","row");r.append(fld(x,[...p,i]),btn("×",()=>{get(p).splice(i,1);draw()}));d.append(r)});d.append(btn("+ Hinzufügen",()=>{const a=get(p);a.push(blank(a.length?a[a.length-1]:""));draw()},"add"));return d}
+  if(v&&typeof v==="object"){const d=mk("div","grp");for(const k in v)d.append(mk("label","",L[k]||k),fld(v[k],[...p,k]));return d}
+  const k=p[p.length-1],par=get(p.slice(0,-1));
+  const i=typeof v==="string"&&v.length>60?mk("textarea"):mk("input");
+  if(i.tagName==="TEXTAREA")i.rows=3;
+  if(typeof v==="boolean"){i.type="checkbox";i.checked=v;i.onchange=()=>{par[k]=i.checked}}
+  else if(typeof v==="string"){i.value=v;i.oninput=()=>{par[k]=i.value}}
+  else{i.type="number";i.value=v;i.oninput=()=>{par[k]=+i.value}}
+  return i}
+
+const AL={left:"Links",center:"Mitte",right:"Rechts",fl:"Links, Text umfließt",fr:"Rechts, Text umfließt"};
+const WH={hero:"Kopfbereich",erfahrung:"Berufserfahrung",projekte:"Projekte",ausbildung:"Ausbildung",kenntnisse:"Kenntnisse",kontakt:"Kontakt"};
+function sel(o,cur,f){const s=mk("select");for(const k in o){const e=mk("option","",o[k]);e.value=k;s.append(e)}s.value=cur;s.onchange=()=>f(s.value);return s}
+const up=mk("input");up.type="file";up.accept="image/*";up.hidden=true;document.body.append(up);
+up.onchange=async()=>{const f=up.files[0];up.value="";if(!f)return;msg.textContent="Lade hoch …";
+  try{const as=await claude.use("assets");if(!as){msg.textContent="Bild-Upload ist hier nicht möglich.";return}
+    const r=await as.upload(f);D.images.push({url:"/_blob/"+r.id,where:"hero",pos:"top",align:"fr",w:30,round:false,alt:""});msg.textContent="";draw()}
+  catch(e){msg.textContent="Upload fehlgeschlagen: "+((e&&(e.message||e.code))||"Fehler")}};
+const WO=()=>{const o={...WH};D.projects.forEach((p,i)=>{o["p"+i]="Projekt: "+String(p.title||i+1).slice(0,50)});return o};
+function imgs(){
+  const d=mk("details"),g=mk("div","grp");d.append(mk("summary","","Bilder"),g);
+  D.images.forEach((m,i)=>{const r=mk("div","row"),b=mk("div"),pv=mk("img","pv");pv.src=m.url;
+    const w=mk("input"),wl=mk("span","",(m.w||40)+" % der Breite"),al=mk("input"),rd=mk("input");
+    w.type="range";w.min=5;w.max=100;w.value=m.w||40;w.oninput=()=>{m.w=+w.value;wl.textContent=m.w+" % der Breite"};
+    al.value=m.alt||"";al.placeholder="Bildbeschreibung (optional)";al.oninput=()=>{m.alt=al.value};
+    rd.type="checkbox";rd.checked=!!m.round;rd.onchange=()=>{m.round=rd.checked};
+    const rl=mk("label","","Rund zuschneiden (z. B. Porträt) ");rl.append(rd);
+    b.append(pv,mk("label","","Abschnitt oder Projekt"),sel(WO(),m.where,v=>{m.where=v}),mk("label","","Lage im Abschnitt"),sel({top:"Oben",bottom:"Unten"},m.pos,v=>{m.pos=v}),mk("label","","Ausrichtung"),sel(AL,m.align,v=>{m.align=v}),mk("label","","Größe"),w,wl,rl,al);
+    r.append(b,btn("×",()=>{D.images.splice(i,1);draw()}));g.append(r)});
+  g.append(btn("+ Bild hochladen",()=>up.click(),"add"));return d}
+function draw(){
+  const o=[...pn.querySelectorAll("details")].map(d=>d.open),st=(pn.querySelector(".bd")||{}).scrollTop||0;
+  pn.replaceChildren();
+  const box=mk("div","box"),bd=mk("div","bd"),ft=mk("div","ft");
+  bd.append(mk("div","ttl","Lebenslauf bearbeiten"));
+  for(const k in D){if(k==="images")continue;if(typeof D[k]==="string")bd.append(mk("label","",L[k]||k),fld(D[k],[k]));else{const d=mk("details");d.append(mk("summary","",L[k]||k),fld(D[k],[k]));bd.append(d)}}
+  bd.append(imgs());
+  ft.append(btn("Speichern und veröffentlichen",save,"add"),btn("Abbrechen",()=>{pn.hidden=true}),msg);
+  box.append(bd,ft);pn.append(box);
+  pn.querySelectorAll("details").forEach((d,i)=>{d.open=!!o[i]});bd.scrollTop=st}
+async function save(){
+  msg.textContent="Speichern …";
+  try{
+    const a=await claude.use("artifact");
+    if(!a){msg.textContent="Speichern ist hier nicht möglich.";return}
+    const c=document.documentElement.cloneNode(true);
+    ["app","name","role","intro"].forEach(i=>{c.querySelector("#"+i).textContent=""});
+    c.querySelector("#ed").textContent="";
+    c.querySelectorAll("#pn,input[type=file]").forEach(e=>e.remove());
+    c.querySelectorAll("figure.img").forEach(e=>e.remove());
+    c.querySelectorAll("style").forEach(e=>{if(e.textContent.includes("artifact-sync"))e.remove()});
+    c.removeAttribute("data-theme");
+    const m1="/*"+"DATA*/",m2="/*"+"END*/";
+    const s=[...c.querySelectorAll("script")].find(x=>x.textContent.includes(m1)),t=s.textContent,i=t.indexOf(m1),j=t.indexOf(m2,i);
+    s.textContent=t.slice(0,i)+m1+"const CV = "+JSON.stringify(D).replace(/</g,"\\u003c")+";"+t.slice(j);
+    await a.publish("<!DOCTYPE html>\n"+c.outerHTML);
+  }catch(e){msg.textContent="Speichern fehlgeschlagen: "+((e&&(e.message||e.code))||"Fehler")}}
+ed.prepend(btn("Bearbeiten",()=>{D=JSON.parse(JSON.stringify(CV));D.images=D.images||[];msg.textContent="";draw();pn.hidden=false},"add"));
+})();
+</script>
+
+
+</body></html>
